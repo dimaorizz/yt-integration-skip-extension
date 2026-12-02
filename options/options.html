@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>YT Integration Skipper — настройки</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>YT Integration Skipper</h1>
+
+    <section>
+      <h2>Сегменты SponsorBlock <span class="dot sb"></span></h2>
+      <label><input type="radio" name="sbAction" value="auto"> Пропускать автоматически</label>
+      <label><input type="radio" name="sbAction" value="button"> Показывать кнопку «Пропустить»</label>
+      <label><input type="radio" name="sbAction" value="mark"> Только помечать</label>
+
+      <h3>Категории</h3>
+      <div id="categories"></div>
+    </section>
+
+    <section>
+      <h2>Gemini («Задать вопрос») <span class="dot gemini"></span></h2>
+      <h3>Когда спрашивать</h3>
+      <label><input type="radio" name="geminiUse" value="off"> Не использовать</label>
+      <label><input type="radio" name="geminiUse" value="fallback"> Только если в SponsorBlock разметки нет</label>
+      <label><input type="radio" name="geminiUse" value="always"> Всегда, вместе со SponsorBlock</label>
+      <p class="hint">В режиме «всегда» на полосе видны оба источника. Отрезок Gemini, который накладывается
+        на отрезок SponsorBlock, не показывается: границы SponsorBlock точнее. Запросов к панели больше —
+        по одному на каждое видео.</p>
+      <div id="geminiBlock">
+        <h3>Запуск</h3>
+        <label><input type="radio" name="geminiMode" value="button"> Только по кнопке рядом с плеером</label>
+        <label><input type="radio" name="geminiMode" value="auto"> Автоматически на каждом видео без разметки</label>
+        <h3>Вступление <span class="dot intro"></span></h3>
+        <label><input type="checkbox" id="geminiIntro"> Также помечать вступление и показывать кнопку «Перейти к сути»</label>
+        <p class="hint">Gemini в том же вопросе называет, где кончается вступление и начинается основная тема.
+          Вступление никогда не пропускается автоматически. Ради него Gemini спрашивается и на видео,
+          где рекламу уже разметил SponsorBlock.</p>
+        <h3>Действие для рекламы от Gemini</h3>
+        <label><input type="radio" name="geminiAction" value="auto"> Пропускать автоматически</label>
+        <label><input type="radio" name="geminiAction" value="button"> Показывать кнопку «Пропустить»</label>
+        <label><input type="radio" name="geminiAction" value="mark"> Только помечать</label>
+        <p class="hint">Границы от Gemini приблизительные, поэтому по умолчанию — кнопка. Нужен YouTube Premium;
+          блок есть не на всех видео. Не запускается на видео короче 3 минут и на прямых эфирах.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Кэш</h2>
+      <p id="cacheInfo" class="hint">…</p>
+      <button id="clearCache">Очистить кэш</button>
+    </section>
+
+    <footer>
+      <p id="saved" class="hint"></p>
+      <p class="hint">Разметка сегментов: <a href="https://sponsor.ajay.app/" target="_blank" rel="noopener">SponsorBlock</a>,
+        база распространяется по лицензии
+        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.</p>
+    </footer>
+  </main>
+  <script src="../common/settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fff; --fg: #111; --muted: #666; --line: #ddd; --accent: #065fd4;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0f0f0f; --fg: #f1f1f1; --muted: #aaa; --line: #333; --accent: #3ea6ff; }
+}
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.5 Roboto, system-ui, sans-serif; }
+main { max-width: 620px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 22px; margin: 0 0 16px; }
+h2 { font-size: 16px; margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+h3 { font-size: 13px; color: var(--muted); margin: 14px 0 4px; font-weight: 500; }
+section { border-top: 1px solid var(--line); padding: 16px 0; }
+label { display: block; padding: 3px 0; cursor: pointer; }
+.hint { color: var(--muted); font-size: 12px; }
+a { color: var(--accent); }
+button { font: inherit; padding: 6px 14px; border-radius: 18px; border: 1px solid var(--line); background: transparent; color: var(--fg); cursor: pointer; }
+button:hover { border-color: var(--accent); }
+.dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.dot.sb { background: #00d400; }
+.dot.gemini { background: #ffb300; }
+.dot.intro { background: #3ea6ff; }
+#geminiBlock.disabled { opacity: 0.45; pointer-events: none; }
+footer { border-top: 1px solid var(--line); padding-top: 12px; }

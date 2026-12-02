@@ -1,0 +1,89 @@
+:root {
+  --ytis-sb: #00d400;      /* SponsorBlock — зелёный, как у оригинального SponsorBlock */
+  --ytis-gemini: #ffb300;  /* Gemini — янтарный: «проверь сам» */
+  --ytis-intro: #3ea6ff;   /* вступление — голубой: не реклама, просто можно перейти к сути */
+}
+
+#ytis-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+#ytis-layer .ytis-seg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  opacity: 0.85;
+}
+#ytis-layer .ytis-point {
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6);
+}
+#ytis-layer .ytis-src-sb { background: var(--ytis-sb); }
+#ytis-layer .ytis-src-gemini { background: var(--ytis-gemini); }
+#ytis-layer .ytis-src-intro { background: var(--ytis-intro); opacity: 0.6; }
+
+#ytis-toast,
+#ytis-skip {
+  position: absolute;
+  right: 16px;
+  bottom: 72px;
+  z-index: 70;
+  font: 500 14px/1.2 Roboto, Arial, sans-serif;
+  color: #fff;
+  background: rgba(20, 20, 20, 0.88);
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+#ytis-toast button {
+  font: inherit;
+  color: #3ea6ff;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+#ytis-skip {
+  border: 2px solid var(--ytis-sb);
+  cursor: pointer;
+}
+#ytis-skip.ytis-src-gemini { border-color: var(--ytis-gemini); }
+#ytis-skip.ytis-src-intro { border-color: var(--ytis-intro); }
+#ytis-skip:hover { background: rgba(50, 50, 50, 0.95); }
+
+.ytp-autohide #ytis-toast,
+.ytp-autohide #ytis-skip { bottom: 24px; }
+
+#ytis-btn {
+  font: 700 11px/1 Roboto, Arial, sans-serif;
+  color: #fff;
+  opacity: 0.9;
+  width: auto !important;
+  min-width: 36px;
+  padding: 0 6px !important;
+  text-align: center;
+  vertical-align: top;
+}
+#ytis-btn[data-kind="sb"] { color: var(--ytis-sb); }
+#ytis-btn[data-kind="gemini"] { color: var(--ytis-gemini); }
+#ytis-btn[data-kind="busy"] { animation: ytis-pulse 1s infinite alternate; }
+#ytis-btn[data-kind="none"] { opacity: 0.5; }
+#ytis-btn.ytis-floating {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 70;
+  height: 28px;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 6px;
+}
+@keyframes ytis-pulse { from { opacity: 0.4; } to { opacity: 1; } }

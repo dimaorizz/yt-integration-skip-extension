@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "YT Integration Skipper",
+  "version": "0.1.0",
+  "description": "Помечает и пропускает спонсорские интеграции в видео YouTube (SponsorBlock + блок «Задать вопрос»).",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://sponsor.ajay.app/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": [
+        "common/settings.js",
+        "content/selectors.js",
+        "content/parse.js",
+        "content/ask-panel.js",
+        "content/ui.js",
+        "content/main.js"
+      ],
+      "css": ["content/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  }
+}
